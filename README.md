@@ -2,46 +2,39 @@
 
 # ChatGPT Dot (`chatgpt-dot-bridge`)
 
-用你自己的 ChatGPT（Codex）账号，在 [Magpie](https://github.com/yetone/magpie) 里直接使用 ChatGPT Dot 模型，自带本地转发网关和测试页。
+Use ChatGPT Dot models directly inside [Magpie](https://github.com/yetone/magpie) with your own ChatGPT (Codex) account, complete with a built-in local forwarding gateway and test console.
 
-> 非官方插件，与 OpenAI 无关，账号风险自负。请求消耗你 ChatGPT 套餐里的 Codex 额度（与 Codex 共用 5 小时 / 7 天窗口）。
+> Unofficial plugin, not affiliated with OpenAI — use at your own account risk. Requests consume your ChatGPT plan's Codex quota (shared 5-hour / 7-day windows with Codex).
 
-<p align="center"><img src="docs/preview.png" width="520" alt="ChatGPT Dot 使用效果"></p>
+> **Fork notice:** Maintained fork of [DaBinBinah/chatgpt-dot-bridge](https://github.com/DaBinBinah/chatgpt-dot-bridge) with an additional pre-admission fallback fix for expired ASB threads (`HTTP 400: unknown thread`).
 
-## 安装与使用
+<p align="center"><img src="docs/preview.png" width="520" alt="ChatGPT Dot preview"></p>
+
+## Installation & Usage
 
 ```bash
-magpie plugin add chatgpt-dot-bridge
+magpie plugin add github:taducquang/chatgpt-dot-bridge
 magpie plugin login codex-aeon
 ```
 
-1. **登录**：运行上面的登录命令，或在 Magpie 侧边栏打开 **ChatGPT Dot** 页面，点「同步本机登录」（导入 `~/.codex/auth.json`）或手动填 Token。
-2. **在 Magpie 里用**：登录完成后直接选 `ChatGPT Dot` 下的模型即可。
-3. **给其他软件用（可选）**：
-   - OpenAI 接口：`http://127.0.0.1:14326/v1`
-   - Anthropic 接口：`http://127.0.0.1:14326`
-   - API Key：填 ChatGPT Dot 页面「访问密钥」里的 `cae_...` 密钥
+1. **Sign in:** Run the login command above, or open the **ChatGPT Dot** page in Magpie's sidebar and click **Sync local login** (imports `~/.codex/auth.json`) or paste your token manually.
+2. **Use in Magpie:** Once signed in, select any model under the `ChatGPT Dot` provider.
+3. **Use from external clients (optional):**
+   - OpenAI-compatible endpoint: `http://127.0.0.1:14326/v1`
+   - Anthropic-compatible endpoint: `http://127.0.0.1:14326`
+   - API Key: copy the `cae_...` access key from the ChatGPT Dot page.
 
-## 功能
+## Features
 
-- 支持 OpenAI（Responses / Chat）和 Anthropic 接口、工具调用、Fast / Ultra Fast 速度档位
-- 自带测试台：看 5h / 7d 剩余额度、测模型连通性和输出速度
+- Supports OpenAI (Responses & Chat Completions) and Anthropic (`/v1/messages`) APIs, tool calling, native `gpt-image-2` image generation/editing, and Fast / Ultra Fast service tiers.
+- Built-in test console to inspect remaining 5-hour / 7-day quota, verify model connectivity, and benchmark output speed.
+- Automatic fallback to a fresh prewarmed thread when ChatGPT's ASB backend evicts an idle thread (`HTTP 400: unknown thread`).
 
-## 安全
+## Security
 
-- 只在本机 `127.0.0.1:14326` 运行，拦截外部网页调用；关闭 `local_proxy` 选项可停掉本地服务
-- 调用 `/v1` 接口默认需要页面里的 `cae_...` 密钥
-- 只有你手动点击导入时才读一次 `~/.codex/auth.json`，不读 Magpie 的登录库，也不消耗 Codex 的 refresh token
-
----
-
-## English
-
-Unofficial [Magpie](https://github.com/yetone/magpie) plugin for ChatGPT Dot using your own ChatGPT (Codex) login, with a local gateway and test console (`http://127.0.0.1:14326`).
-
-- **Install:** `magpie plugin add chatgpt-dot-bridge && magpie plugin login codex-aeon`
-- **Local gateway:** OpenAI (`/v1`) & Anthropic (`/v1/messages`) compatible; requires a `cae_...` key from the console.
-- **Note:** Not affiliated with OpenAI; use at your own account risk. Requests share your ChatGPT Codex plan limits (same 5h / 7d windows).
+- Listens only on `127.0.0.1:14326` and blocks external browser origins; disable the `local_proxy` option to turn off the local HTTP gateway completely.
+- `/v1` requests require the `cae_...` access key from the console by default.
+- Reads `~/.codex/auth.json` only when you explicitly click import, does not read Magpie's login store, and does not consume Codex's rotating refresh token.
 
 ## License
 
