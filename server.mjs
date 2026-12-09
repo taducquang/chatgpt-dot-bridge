@@ -394,7 +394,7 @@ export function createDotGateway({
         if (method === "POST" && pathname === "/api/ui/auth/sync-local") {
           const local = readLocalCodexAuth()
           if (!local) {
-            return sendJSON(res, 404, { error: `未找到本地 Codex 登录文件: ${defaultCodexAuthPath()}` })
+            return sendJSON(res, 404, { error: `Local Codex auth file not found: ${defaultCodexAuthPath()}` })
           }
           const models = await listLiveModels(local, { fetchImpl, signal: reqCtl.signal })
           store.update({
@@ -476,7 +476,7 @@ export function createDotGateway({
 
         if (method === "POST" && pathname === "/api/ui/models/refresh") {
           const cred = await getUpstreamCred(reqCtl.signal)
-          if (!cred) return sendJSON(res, 401, { error: "尚未连接 Codex 上游凭据（请先同步 ~/.codex/auth.json 或粘贴 Token）" })
+          if (!cred) return sendJSON(res, 401, { error: "Upstream Codex credentials are not connected (sync ~/.codex/auth.json or paste a token first)" })
           const live = await listLiveModels(cred, { fetchImpl, signal: reqCtl.signal })
           if (live.length > 0) store.syncModels(live)
           return sendJSON(res, 200, {
@@ -497,7 +497,7 @@ export function createDotGateway({
           const raw = await readReqBody(req)
           const body = raw ? JSON.parse(raw) : {}
           const cred = await getUpstreamCred(reqCtl.signal)
-          if (!cred) return sendJSON(res, 401, { error: "未检测到 Codex 上游登录凭据" })
+          if (!cred) return sendJSON(res, 401, { error: "No upstream Codex login credentials detected" })
           const s = store.get()
           const model = stripProviderPrefix(
             body.model || s.models.find((m) => m.selected)?.id || "gpt-6.2-sol",
@@ -602,7 +602,7 @@ export function createDotGateway({
           const raw = await readReqBody(req)
           const body = raw ? JSON.parse(raw) : {}
           const cred = await getUpstreamCred(reqCtl.signal)
-          if (!cred) return sendJSON(res, 401, { error: "未检测到 Codex 上游登录凭据" })
+          if (!cred) return sendJSON(res, 401, { error: "No upstream Codex login credentials detected" })
 
           const s = store.get()
           const model = stripProviderPrefix(body.model || "gpt-6.2-astra")

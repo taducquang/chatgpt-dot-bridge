@@ -19,7 +19,7 @@
   const withTimeout = (promise, ms) =>
     Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve(undefined), ms))])
 
-  let lang = String(navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en"
+  let lang = "en"
   let theme = ""
   let port = DEFAULT_PORT
   let service = ""

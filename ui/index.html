@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -283,7 +283,7 @@
   .setting-row {
     position: relative;
     display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-columns: 124px minmax(0, 1fr);
     gap: 14px;
     align-items: center;
     padding: 10px 16px;
@@ -1075,7 +1075,7 @@
         <img id="topIcon" class="brand-icon" alt="">
         <div class="brand-meta">
           <div id="topTitle" class="brand-title">ChatGPT Dot</div>
-          <button type="button" id="addrLink" class="addr-btn" title="复制本地 Base URL">
+          <button type="button" id="addrLink" class="addr-btn" title="Copy local Base URL">
             <span id="addrText">127.0.0.1:14326</span>
             <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/>
@@ -1086,8 +1086,8 @@
       </div>
 
       <div class="header-right">
-        <span id="enabledStateText" class="state-label">已启用</span>
-        <label class="switch" title="启用或停用 ChatGPT Dot 本地网关">
+        <span id="enabledStateText" class="state-label">Enabled</span>
+        <label class="switch" title="Enable or disable the ChatGPT Dot local gateway">
           <input id="enabledToggle" type="checkbox" checked>
           <span class="slider"></span>
         </label>
@@ -1095,9 +1095,9 @@
     </header>
 
     <!-- Section 1: Upstream Codex Auth -->
-    <section class="section" aria-label="上游连接">
+    <section class="section" aria-label="Upstream Connection">
       <div class="section-head">
-        <span class="section-title">上游连接</span>
+        <span class="section-title">Upstream Connection</span>
       </div>
       <div class="card">
         <div class="upstream-main">
@@ -1105,28 +1105,28 @@
             <span id="upDot" class="dot"></span>
             <div class="upstream-text">
               <div class="upstream-primary">
-                <span id="upStatusText" class="upstream-who">正在读取上游凭据…</span>
+                <span id="upStatusText" class="upstream-who">Loading upstream credentials…</span>
                 <span id="upPlanTag" class="plan-tag" hidden></span>
               </div>
               <div id="upSubText" class="upstream-sub" hidden></div>
             </div>
           </div>
           <div class="inline">
-            <button type="button" class="btn sm subtle" id="syncLocalBtn">同步本机登录</button>
-            <button type="button" class="btn sm" id="manualTokenBtn">手动 Token</button>
+            <button type="button" class="btn sm subtle" id="syncLocalBtn">Sync Local Login</button>
+            <button type="button" class="btn sm" id="manualTokenBtn">Manual Token</button>
           </div>
         </div>
         <div id="quotaStrip" class="quota-strip" hidden>
           <div class="quota-item">
             <div class="quota-head">
-              <span>5 小时配额</span>
+              <span>5-Hour Quota</span>
               <span id="quota5hVal" class="quota-val">—</span>
             </div>
             <div class="quota-bar"><i id="quota5hBar" style="width:0%"></i></div>
           </div>
           <div class="quota-item">
             <div class="quota-head">
-              <span>7 天配额</span>
+              <span>7-Day Quota</span>
               <span id="quota7dVal" class="quota-val">—</span>
             </div>
             <div class="quota-bar"><i id="quota7dBar" style="width:0%"></i></div>
@@ -1136,72 +1136,72 @@
     </section>
 
     <!-- Section 2: Gateway & Protocol -->
-    <section class="section" aria-label="网关与协议">
+    <section class="section" aria-label="Gateway & Protocol">
       <div class="section-head">
-        <span class="section-title">网关与协议</span>
+        <span class="section-title">Gateway & Protocol</span>
       </div>
       <div class="card">
         <div class="setting-row">
-          <label class="setting-label" for="nameInput">名称</label>
+          <label class="setting-label" for="nameInput">Name</label>
           <div class="setting-control">
             <input id="nameInput" type="text" value="ChatGPT Dot" autocomplete="off">
           </div>
         </div>
 
         <div class="setting-row align-top">
-          <label class="setting-label" for="idInput">标识 ID</label>
+          <label class="setting-label" for="idInput">Provider ID</label>
           <div class="setting-control">
             <input id="idInput" class="mono" type="text" value="codex-aeon" autocomplete="off" spellcheck="false">
-            <div class="subtext">在 Agent 中通过 <span id="idHint" class="mono">codex-aeon</span>/&lt;model&gt; 引用</div>
+            <div class="subtext">Reference in agents as <span id="idHint" class="mono">codex-aeon</span>/&lt;model&gt;</div>
           </div>
         </div>
 
         <div class="setting-row">
-          <div class="setting-label">协议</div>
+          <div class="setting-label">Protocol</div>
           <div class="setting-control">
-            <div class="seg" id="protoSeg" role="group" aria-label="API 协议">
+            <div class="seg" id="protoSeg" role="group" aria-label="API Protocol">
               <button type="button" data-proto="responses" class="active">OpenAI Responses</button>
-              <button type="button" data-proto="chat">OpenAI 兼容</button>
-              <button type="button" data-proto="anthropic">Anthropic 兼容</button>
+              <button type="button" data-proto="chat">OpenAI Chat</button>
+              <button type="button" data-proto="anthropic">Anthropic</button>
             </div>
           </div>
         </div>
 
         <div class="setting-row align-top">
-          <div class="setting-label">速度档位</div>
+          <div class="setting-label">Service Tier</div>
           <div class="setting-control">
-            <div class="seg" id="serviceTierSeg" role="group" aria-label="默认速度档位">
-              <button type="button" data-tier="" class="active">标准</button>
+            <div class="seg" id="serviceTierSeg" role="group" aria-label="Default Service Tier">
+              <button type="button" data-tier="" class="active">Standard</button>
               <button type="button" data-tier="fast">Fast</button>
               <button type="button" data-tier="ultrafast">Ultra Fast</button>
               <button type="button" data-tier="flex">Flex</button>
             </div>
-            <div id="serviceTierHint" class="subtext">默认按标准档位调用；请求体传 service_tier（fast / ultrafast / priority / flex / default）或请求头 X-Codex-Service-Tier 可按次覆盖。</div>
+            <div id="serviceTierHint" class="subtext">Uses Standard tier by default; override per request with body service_tier (fast / ultrafast / priority / flex / default) or header X-Codex-Service-Tier.</div>
           </div>
         </div>
 
         <div class="setting-row align-top">
-          <div class="setting-label">思考等级</div>
+          <div class="setting-label">Reasoning Effort</div>
           <div class="setting-control">
-            <div class="seg" id="effortSeg" role="group" aria-label="默认思考等级">
+            <div class="seg" id="effortSeg" role="group" aria-label="Default Reasoning Effort">
               <button type="button" data-effort="low">Low</button>
               <button type="button" data-effort="medium">Medium</button>
               <button type="button" data-effort="high">High</button>
               <button type="button" data-effort="xhigh">XHigh</button>
               <button type="button" data-effort="max" class="active">Max</button>
             </div>
-            <div id="effortHint" class="subtext">默认 Max（单回合最高推理深度）；请求体 reasoning.effort / reasoning_effort / output_config.effort 或请求头 X-Codex-Reasoning-Effort 可按次覆盖。</div>
+            <div id="effortHint" class="subtext">Defaults to Max (highest single-turn reasoning depth); override per request with reasoning.effort / reasoning_effort / output_config.effort or header X-Codex-Reasoning-Effort.</div>
           </div>
         </div>
 
         <div class="setting-row align-top">
-          <div class="setting-label">上下文窗口</div>
+          <div class="setting-label">Context Window</div>
           <div class="setting-control">
-            <div class="seg" id="contextWindowSeg" role="group" aria-label="上下文窗口模式">
-              <button type="button" data-maxctx="1" class="active">最大 872K</button>
-              <button type="button" data-maxctx="0">官方默认</button>
+            <div class="seg" id="contextWindowSeg" role="group" aria-label="Context Window Mode">
+              <button type="button" data-maxctx="1" class="active">Max 872K</button>
+              <button type="button" data-maxctx="0">Official Default</button>
             </div>
-            <div id="contextWindowHint" class="subtext">已开启最大 872K（有效窗口 828.4K；请求头 X-Codex-Context-Window 可按次覆盖）。</div>
+            <div id="contextWindowHint" class="subtext">Max 872K enabled (effective window 828.4K; override per request with header X-Codex-Context-Window).</div>
           </div>
         </div>
 
@@ -1210,7 +1210,7 @@
           <div class="setting-control">
             <div class="input-wrap">
               <input id="baseUrlInput" class="mono" type="text" value="http://127.0.0.1:14326/v1" autocomplete="off" spellcheck="false">
-              <button type="button" id="copyUrlBtn" class="input-action" title="复制 Base URL" aria-label="复制 Base URL">
+              <button type="button" id="copyUrlBtn" class="input-action" title="Copy Base URL" aria-label="Copy Base URL">
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/>
                   <path d="M10.5 5.5V3.8A1.3 1.3 0 0 0 9.2 2.5H3.8A1.3 1.3 0 0 0 2.5 3.8v5.4a1.3 1.3 0 0 0 1.3 1.3h1.7"/>
@@ -1221,19 +1221,19 @@
         </div>
 
         <div class="setting-row align-top">
-          <label class="setting-label" for="trialModelInput">连通性</label>
+          <label class="setting-label" for="trialModelInput">Connectivity</label>
           <div class="setting-control">
             <div class="inline nowrap">
-              <input id="trialModelInput" class="grow mono" type="text" placeholder="试用模型 ID（留空自动选取）" autocomplete="off" spellcheck="false">
-              <button type="button" class="btn" id="detectProtoBtn">检测协议</button>
-              <button type="button" class="btn subtle" id="batchTestBtn">逐个检测已选模型</button>
+              <input id="trialModelInput" class="grow mono" type="text" placeholder="Test model ID (leave empty for auto)" autocomplete="off" spellcheck="false">
+              <button type="button" class="btn" id="detectProtoBtn">Test Protocol</button>
+              <button type="button" class="btn subtle" id="batchTestBtn">Test Selected Models</button>
             </div>
             <div id="protoBanner" class="banner" role="status" aria-live="polite">
               <div class="banner-body">
                 <span id="protoBannerDot" class="dot"></span>
                 <span id="protoBannerText" class="banner-text"></span>
               </div>
-              <button type="button" id="dismissBannerBtn" class="icon-btn" title="关闭提示" aria-label="关闭提示">
+              <button type="button" id="dismissBannerBtn" class="icon-btn" title="Dismiss" aria-label="Dismiss">
                 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
                   <path d="M4 4l8 8M12 4l-8 8"/>
                 </svg>
@@ -1245,54 +1245,54 @@
     </section>
 
     <!-- Section 3: Models -->
-    <section class="section" aria-label="模型">
+    <section class="section" aria-label="Models">
       <div class="section-head">
-        <span class="section-title">模型</span>
+        <span class="section-title">Models</span>
         <div class="section-aux">
           <span id="selectedCountHint"></span>
-          <button type="button" class="link-btn" id="selectAllBtn">全选</button>
-          <button type="button" class="link-btn" id="selectNoneBtn">清空</button>
+          <button type="button" class="link-btn" id="selectAllBtn">Select All</button>
+          <button type="button" class="link-btn" id="selectNoneBtn">Clear</button>
         </div>
       </div>
       <div class="card">
         <div class="models-toolbar">
-          <div class="seg" id="modelFilterSeg" role="group" aria-label="筛选模型">
-            <button type="button" data-filter="all" class="active">全部</button>
-            <button type="button" data-filter="selected">已选</button>
-            <button type="button" data-filter="latest">每系最新</button>
-            <button type="button" data-filter="usage">用量</button>
+          <div class="seg" id="modelFilterSeg" role="group" aria-label="Filter models">
+            <button type="button" data-filter="all" class="active">All</button>
+            <button type="button" data-filter="selected">Selected</button>
+            <button type="button" data-filter="latest">Latest</button>
+            <button type="button" data-filter="usage">Usage</button>
           </div>
           <button type="button" class="btn sm subtle" id="refreshModelsBtn">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.65"/>
               <path d="M13.5 2.75v2.75h-2.75"/>
             </svg>
-            <span>重新获取模型</span>
+            <span>Refresh Models</span>
           </button>
         </div>
 
         <div id="modelGrid" class="model-grid"></div>
 
         <div class="models-footer">
-          <input id="customModelInput" class="grow mono" type="text" placeholder="添加自定义模型 ID…" autocomplete="off" spellcheck="false">
-          <button type="button" class="btn subtle" id="addModelBtn">添加</button>
+          <input id="customModelInput" class="grow mono" type="text" placeholder="Add custom model ID…" autocomplete="off" spellcheck="false">
+          <button type="button" class="btn subtle" id="addModelBtn">Add</button>
         </div>
       </div>
     </section>
 
     <!-- Section 4: Caller API Keys -->
-    <section class="section" aria-label="访问密钥">
+    <section class="section" aria-label="Access Keys">
       <div class="section-head">
-        <span class="section-title">访问密钥</span>
+        <span class="section-title">Access Keys</span>
       </div>
-      <div class="subtext" style="margin:0 4px 8px">调用 /v1 接口时用 Authorization: Bearer 或 x-api-key 携带下面任一密钥。</div>
+      <div class="subtext" style="margin:0 4px 8px">Send any key below via Authorization: Bearer or x-api-key when calling /v1 endpoints.</div>
       <div class="card">
         <div id="accountsList"></div>
         <button type="button" class="acct-add" id="addKeyBtn">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
             <path d="M8 3.2v9.6M3.2 8h9.6"/>
           </svg>
-          <span>添加密钥</span>
+          <span>Add Key</span>
         </button>
       </div>
     </section>
@@ -1302,13 +1302,13 @@
   <footer class="dock">
     <div class="dock-inner">
       <div class="inline">
-        <button type="button" class="link-btn" id="copyConfigBtn">复制 JSON</button>
-        <button type="button" class="link-btn" id="resetBtn">还原</button>
-        <button type="button" class="link-btn" id="reloadBtn">刷新</button>
+        <button type="button" class="link-btn" id="copyConfigBtn">Copy JSON</button>
+        <button type="button" class="link-btn" id="resetBtn">Reset</button>
+        <button type="button" class="link-btn" id="reloadBtn">Reload</button>
       </div>
       <div class="inline">
-        <span id="dirtyPill" class="dirty-pill"><i></i><span>未保存</span></span>
-        <button type="button" class="btn primary" id="saveBtn">保存</button>
+        <span id="dirtyPill" class="dirty-pill"><i></i><span>Unsaved</span></span>
+        <button type="button" class="btn primary" id="saveBtn">Save</button>
       </div>
     </div>
   </footer>
@@ -1320,8 +1320,8 @@
       <div id="modalDesc" class="modal-desc"></div>
       <input id="modalInput" class="mono" type="text" autocomplete="off" spellcheck="false">
       <div class="modal-actions">
-        <button type="button" class="btn subtle" id="modalCancelBtn">取消</button>
-        <button type="button" class="btn primary" id="modalOkBtn">确定</button>
+        <button type="button" class="btn subtle" id="modalCancelBtn">Cancel</button>
+        <button type="button" class="btn primary" id="modalOkBtn">Confirm</button>
       </div>
     </div>
   </div>
@@ -1507,7 +1507,7 @@
       } catch (err) {
         if (attempt >= 4) {
           if (reloadForFreshToken()) await new Promise(() => {})
-          throw new Error(`本地网关连接失败（${err.message}），请重新打开此页面`)
+          throw new Error(`Failed to connect to local gateway (${err.message}). Please reopen this page.`)
         }
         await new Promise((r) => setTimeout(r, 500 * (attempt + 1)))
       }
@@ -1515,7 +1515,7 @@
     const data = await res.json().catch(() => ({}))
     if (res.status === 403 && data.error === "Invalid UI token") {
       if (reloadForFreshToken()) await new Promise(() => {})
-      throw new Error("页面令牌已过期，请重新打开此页面")
+      throw new Error("Page token expired. Please reopen this page.")
     }
     if (!res.ok) {
       const err = new Error(data.error || `HTTP ${res.status}`)
@@ -1533,8 +1533,8 @@
   function tierLabel(tier) {
     if (tier === "fast" || tier === "priority") return "Fast"
     if (tier === "flex") return "Flex"
-    if (tier === "ultrafast") return "Ultrafast"
-    return "标准"
+    if (tier === "ultrafast") return "Ultra Fast"
+    return "Standard"
   }
 
   function renderServiceTier() {
@@ -1546,13 +1546,13 @@
     }
     const hint = $("serviceTierHint")
     if (tier === "ultrafast") {
-      hint.textContent = "已启用默认 Ultra Fast（aeon_child 传 serviceTier=\"ultrafast\"，最高速度档；支持 gpt-6.2-sol / gpt-6.2-astra / gpt-6.1-sol / gpt-6-astra，不支持的模型由服务端自动回落；请求传 service_tier=\"default\" 可单次关闭）。"
+      hint.textContent = "Default Ultra Fast enabled (sends serviceTier=\"ultrafast\" to aeon_child for maximum speed; supports gpt-6.2-sol / gpt-6.2-astra / gpt-6.1-sol / gpt-6-astra with automatic server fallback on unsupported models; pass service_tier=\"default\" to disable per request)."
     } else if (tier === "fast") {
-      hint.textContent = "已启用默认 Fast（aeon_child 传 serviceTier=\"fast\"，生成提速约 1.5x~2x，部分模型增加配额消耗；请求传 service_tier=\"default\" 可单次关闭）。"
+      hint.textContent = "Default Fast enabled (sends serviceTier=\"fast\" to aeon_child for ~1.5x–2x faster output; may increase quota usage on some models; pass service_tier=\"default\" to disable per request)."
     } else if (tier === "flex") {
-      hint.textContent = "已启用默认 Flex（serviceTier=\"flex\"）；请求体传 service_tier 或请求头 X-Codex-Service-Tier 可按次覆盖。"
+      hint.textContent = "Default Flex enabled (serviceTier=\"flex\"); override per request with body service_tier or header X-Codex-Service-Tier."
     } else {
-      hint.textContent = "默认按标准档位调用；请求体传 service_tier（fast / ultrafast / priority / flex / default）或请求头 X-Codex-Service-Tier 可按次覆盖。"
+      hint.textContent = "Uses Standard tier by default; override per request with body service_tier (fast / ultrafast / priority / flex / default) or header X-Codex-Service-Tier."
     }
   }
 
@@ -1565,9 +1565,9 @@
     }
     const hint = $("effortHint")
     if (eff === "max") {
-      hint.textContent = "默认 Max（单回合最高推理深度，全系 8 个模型均支持）；请求体 reasoning.effort 或请求头 X-Codex-Reasoning-Effort 可按次覆盖。"
+      hint.textContent = "Defaults to Max (highest single-turn reasoning depth across all 8 text models); override per request with reasoning.effort or header X-Codex-Reasoning-Effort."
     } else {
-      hint.textContent = `默认 ${eff} 思考等级；请求体 reasoning.effort / reasoning_effort / output_config.effort 或请求头 X-Codex-Reasoning-Effort 可按次覆盖。`
+      hint.textContent = `Default reasoning effort: ${eff}; override per request with reasoning.effort / reasoning_effort / output_config.effort or header X-Codex-Reasoning-Effort.`
     }
   }
 
@@ -1580,9 +1580,9 @@
     }
     const hint = $("contextWindowHint")
     if (enabled) {
-      hint.textContent = "已开启最大 872K（Prewarm 传入 872000，95% 有效窗口 828.4K；请求头 X-Codex-Context-Window 可按次覆盖）。"
+      hint.textContent = "Max 872K enabled (passes 872000 on Prewarm, 95% effective window 828.4K; override per request with header X-Codex-Context-Window)."
     } else {
-      hint.textContent = "已切回官方默认窗口（gpt-6.2-astra 272K，gpt-6.2-sol·6.1-terra·6.1-sol 500K）。"
+      hint.textContent = "Using official default windows (gpt-6.2-astra: 272K; gpt-6.2-sol / 6.1-terra / 6.1-sol: 500K)."
     }
   }
 
@@ -1592,7 +1592,7 @@
     $("topIcon").src = appState.icon
     $("addrText").textContent = `127.0.0.1:${appState.port}`
     $("enabledToggle").checked = !!appState.enabled
-    $("enabledStateText").textContent = appState.enabled ? "已启用" : "已停用"
+    $("enabledStateText").textContent = appState.enabled ? "Enabled" : "Disabled"
     $("nameInput").value = appState.name
     $("idInput").value = appState.id
     $("idHint").textContent = appState.id
@@ -1640,28 +1640,28 @@
 
     if (!upstreamInfo || !upstreamInfo.connected) {
       dot.className = "dot err"
-      txt.textContent = "未连接上游 Codex 凭据"
-      sub.textContent = "点「同步本机登录」导入 ~/.codex/auth.json，或填写 Token"
+      txt.textContent = "Upstream Codex credentials not connected"
+      sub.textContent = "Click \"Sync Local Login\" to import ~/.codex/auth.json, or paste a token manually"
       sub.hidden = false
       return
     }
 
     if (upstreamInfo.verified === false) {
       dot.className = "dot warn"
-      txt.textContent = "上游凭据已失效"
-      sub.textContent = upstreamInfo.error || "请重新同步本机登录或填写新 Token"
+      txt.textContent = "Upstream credentials expired"
+      sub.textContent = upstreamInfo.error || "Re-sync local login or paste a fresh token"
       sub.hidden = false
       return
     }
 
     dot.className = "dot ok"
-    txt.textContent = upstreamInfo.email || upstreamInfo.accountId || upstreamInfo.maskedToken || "已连接"
+    txt.textContent = upstreamInfo.email || upstreamInfo.accountId || upstreamInfo.maskedToken || "Connected"
     if (upstreamInfo.plan) {
       planTag.textContent = String(upstreamInfo.plan).replace(/^PLAN_TYPE_/i, "").toUpperCase()
       planTag.hidden = false
     }
-    const srcLabel = upstreamInfo.source === "codex-cli" ? "导入的本机 Codex 登录" : "手动 Token"
-    sub.textContent = `已通过${srcLabel}连接`
+    const srcLabel = upstreamInfo.source === "codex-cli" ? "imported local Codex login" : "manual token"
+    sub.textContent = `Connected via ${srcLabel}`
     sub.hidden = false
 
     if (rateLimits && (rateLimits.primary || rateLimits.secondary)) {
@@ -1684,31 +1684,31 @@
       const spendSet = a.spendLimit > 0
       const balSet = a.balance != null
 
-      const concText = concSet ? `并发 ${a.concurrencyLimit}` : "不限并发"
-      const spendText = spendSet ? `上限 $${a.spendLimit}` : "无上限"
-      const balText = balSet ? `余额 $${a.balance}` : "余额"
+      const concText = concSet ? `Concurrency ${a.concurrencyLimit}` : "Unlimited concurrency"
+      const spendText = spendSet ? `Limit $${a.spendLimit}` : "No spend limit"
+      const balText = balSet ? `Balance $${a.balance}` : "Balance"
 
       row.innerHTML = `
         <div class="acct-left">
-          <button type="button" class="acct-radio ${a.active ? "active" : ""}" data-act="activate" title="${a.active ? "当前使用中" : "设为当前密钥"}" aria-label="设为当前密钥">${SVG_CHECK}</button>
+          <button type="button" class="acct-radio ${a.active ? "active" : ""}" data-act="activate" title="${a.active ? "Currently active" : "Set as active key"}" aria-label="Set as active key">${SVG_CHECK}</button>
           <div class="acct-key-block">
             <div class="acct-key-line">
               <span class="acct-key">${escapeHtml(a.maskedKey)}</span>
-              ${a.active ? `<span class="active-tag">使用中</span>` : ""}
+              ${a.active ? `<span class="active-tag">Active</span>` : ""}
             </div>
             <div class="acct-limits">
-              <button type="button" class="acct-limit-btn ${concSet ? "set" : ""}" data-act="conc" title="设置并发上限">${concText}</button>
+              <button type="button" class="acct-limit-btn ${concSet ? "set" : ""}" data-act="conc" title="Set concurrency limit">${concText}</button>
               <span class="sep-dot">·</span>
-              <button type="button" class="acct-limit-btn ${spendSet ? "set" : ""}" data-act="spend" title="设置消费上限">${spendText}</button>
+              <button type="button" class="acct-limit-btn ${spendSet ? "set" : ""}" data-act="spend" title="Set spend limit">${spendText}</button>
               <span class="sep-dot">·</span>
-              <button type="button" class="acct-limit-btn ${balSet ? "set" : ""}" data-act="balance" title="设置显示余额">${balText}</button>
+              <button type="button" class="acct-limit-btn ${balSet ? "set" : ""}" data-act="balance" title="Set displayed balance">${balText}</button>
             </div>
           </div>
         </div>
         <div class="acct-actions">
-          <button type="button" class="icon-btn" data-act="copy" title="复制完整密钥" aria-label="复制完整密钥">${SVG_COPY}</button>
-          <button type="button" class="icon-btn" data-act="edit" title="编辑密钥" aria-label="编辑密钥">${SVG_EDIT}</button>
-          ${canDelete ? `<button type="button" class="icon-btn danger" data-act="delete" title="删除密钥" aria-label="删除密钥">${SVG_TRASH}</button>` : ""}
+          <button type="button" class="icon-btn" data-act="copy" title="Copy full key" aria-label="Copy full key">${SVG_COPY}</button>
+          <button type="button" class="icon-btn" data-act="edit" title="Edit key" aria-label="Edit key">${SVG_EDIT}</button>
+          ${canDelete ? `<button type="button" class="icon-btn danger" data-act="delete" title="Delete key" aria-label="Delete key">${SVG_TRASH}</button>` : ""}
         </div>
       `
 
@@ -1719,7 +1719,7 @@
         try {
           if (act === "copy") {
             await copyText(a.key)
-            toast("已复制完整密钥")
+            toast("Full key copied")
           } else if (act === "activate") {
             if (a.active) return
             const r = await api(`/api/ui/accounts/${encodeURIComponent(a.id)}`, {
@@ -1728,11 +1728,11 @@
             })
             appState = r.state
             renderAccounts()
-            toast("已切换当前密钥")
+            toast("Switched active key")
           } else if (act === "edit") {
             const nextKey = await openInputModal({
-              title: "编辑访问密钥",
-              desc: "用于调用本地代理接口的 Bearer Token",
+              title: "Edit Access Key",
+              desc: "Bearer token used to call local gateway endpoints",
               value: a.key,
               placeholder: "cae_...",
             })
@@ -1743,17 +1743,17 @@
               })
               appState = r.state
               renderAccounts()
-              toast("密钥已更新")
+              toast("Key updated")
             }
           } else if (act === "delete") {
             const r = await api(`/api/ui/accounts/${encodeURIComponent(a.id)}`, { method: "DELETE" })
             appState = r.state
             renderAccounts()
-            toast("已删除密钥")
+            toast("Key deleted")
           } else if (act === "conc") {
             const v = await openInputModal({
-              title: "并发上限",
-              desc: "填写 0 表示不限制并发",
+              title: "Concurrency Limit",
+              desc: "Enter 0 for unlimited concurrency",
               value: String(a.concurrencyLimit || 0),
             })
             if (v !== null && !Number.isNaN(Number(v))) {
@@ -1766,8 +1766,8 @@
             }
           } else if (act === "spend") {
             const v = await openInputModal({
-              title: "消费上限 (USD)",
-              desc: "填写 0 表示无消费上限",
+              title: "Spend Limit (USD)",
+              desc: "Enter 0 for no spend limit",
               value: String(a.spendLimit || 0),
             })
             if (v !== null && !Number.isNaN(Number(v))) {
@@ -1780,8 +1780,8 @@
             }
           } else if (act === "balance") {
             const v = await openInputModal({
-              title: "显示余额 (USD)",
-              desc: "留空则清除余额显示",
+              title: "Displayed Balance (USD)",
+              desc: "Leave empty to clear displayed balance",
               value: a.balance == null ? "" : String(a.balance),
             })
             if (v !== null) {
@@ -1797,7 +1797,7 @@
             }
           }
         } catch (err) {
-          toast(`操作失败：${err.message}`)
+          toast(`Action failed: ${err.message}`)
         }
       })
       host.appendChild(row)
@@ -1818,7 +1818,7 @@
     const all = appState.models || []
     const list = filteredModels()
     const totalSel = all.filter((m) => m.selected).length
-    $("selectedCountHint").textContent = `已选 ${totalSel} / ${all.length}`
+    $("selectedCountHint").textContent = `${totalSel} / ${all.length} selected`
 
     for (const m of list) {
       const chip = document.createElement("button")
@@ -1833,12 +1833,12 @@
         if (m.lastTest.ok) {
           const tpsTxt = m.lastTest.tokensPerSec ? `${m.lastTest.tokensPerSec} tok/s · ` : ""
           badge = `<span class="chip-lat ok">${tpsTxt}${(m.lastTest.latencyMs / 1000).toFixed(1)}s</span>`
-          chip.title = `${m.id} · ${tpsTxt}首字 ${m.lastTest.ttftMs ?? m.lastTest.latencyMs}ms / 总耗时 ${m.lastTest.latencyMs}ms`
+          chip.title = `${m.id} · ${tpsTxt}TTFT ${m.lastTest.ttftMs ?? m.lastTest.latencyMs}ms / Total ${m.lastTest.latencyMs}ms`
         } else {
-          badge = `<span class="chip-lat err" title="${escapeHtml(m.lastTest.error || "failed")}">失败</span>`
+          badge = `<span class="chip-lat err" title="${escapeHtml(m.lastTest.error || "failed")}">Failed</span>`
         }
       } else if (modelFilter === "usage") {
-        badge = `<span class="chip-lat">${m.usageCount || 0} 次</span>`
+        badge = `<span class="chip-lat">${m.usageCount || 0} calls</span>`
       }
 
       chip.innerHTML = `<span class="chip-check">${SVG_CHECK}</span><span>${escapeHtml(shortModelLabel(m))}</span>${badge}`
@@ -1853,7 +1853,7 @@
     if (list.length === 0) {
       const empty = document.createElement("div")
       empty.className = "empty-state"
-      empty.textContent = modelFilter === "usage" ? "暂无调用记录" : "当前筛选下没有模型"
+      empty.textContent = modelFilter === "usage" ? "No usage recorded yet" : "No models match this filter"
       grid.appendChild(empty)
     }
   }
@@ -1867,7 +1867,7 @@
       render()
       markClean()
     } catch (err) {
-      setBanner("err", `加载配置失败：${err.message}`)
+      setBanner("err", `Failed to load config: ${err.message}`)
     }
   }
 
@@ -1888,13 +1888,13 @@
     appState = r.state
     render()
     markClean()
-    toast("配置已保存")
+    toast("Settings saved")
   }
 
   async function runProtocolProbe(triggerBtn) {
     if (triggerBtn) triggerBtn.disabled = true
     const trial = $("trialModelInput").value.trim()
-    setBanner("info", `正在检测${trial ? ` ${trial}` : "首选模型"}…`)
+    setBanner("info", `Testing ${trial || "default model"}…`)
     try {
       const r = await api("/api/ui/detect-protocol", {
         method: "POST",
@@ -1908,19 +1908,19 @@
       renderModels()
       const tierNote =
         r.requestedServiceTier && r.requestedServiceTier !== "default" && r.appliedServiceTier === "default"
-          ? `${tierLabel(r.appliedServiceTier)}（已回退）`
+          ? `${tierLabel(r.appliedServiceTier)} (fallback)`
           : tierLabel(r.appliedServiceTier)
       const tpsNote = r.tokensPerSec ? ` · ${r.tokensPerSec} tok/s` : ""
       setBanner(
         "ok",
-        `已连通 · ${r.model} · ${tierNote}${tpsNote} · 首字 ${r.ttftMs}ms / 总耗时 ${r.latencyMs}ms`,
+        `Connected · ${r.model} · ${tierNote}${tpsNote} · TTFT ${r.ttftMs}ms / Total ${r.latencyMs}ms`,
       )
     } catch (err) {
       if (err?.data?.state) {
         appState = err.data.state
         renderModels()
       }
-      setBanner("err", `检测失败：${err.message}`)
+      setBanner("err", `Test failed: ${err.message}`)
     } finally {
       if (triggerBtn) triggerBtn.disabled = false
     }
@@ -1928,16 +1928,16 @@
 
   async function addCustomModel() {
     const id = $("customModelInput").value.trim()
-    if (!id) return toast("请输入模型 ID")
+    if (!id) return toast("Please enter a model ID")
     try {
       const r = await api("/api/ui/models/add", { method: "POST", body: JSON.stringify({ id }) })
       appState = r.state
       $("customModelInput").value = ""
       renderModels()
       syncSavedSelected()
-      toast(`已添加 ${id}`)
+      toast(`Added ${id}`)
     } catch (err) {
-      toast(`添加失败：${err.message}`)
+      toast(`Failed to add: ${err.message}`)
     }
   }
 
@@ -1955,15 +1955,15 @@
   $("baseUrlInput").addEventListener("input", updateDirtyState)
 
   $("enabledToggle").addEventListener("change", () => {
-    $("enabledStateText").textContent = $("enabledToggle").checked ? "已启用" : "已停用"
-    saveState().catch((e) => toast(`保存失败：${e.message}`))
+    $("enabledStateText").textContent = $("enabledToggle").checked ? "Enabled" : "Disabled"
+    saveState().catch((e) => toast(`Save failed: ${e.message}`))
   })
 
   async function copyBaseUrl() {
     const u = $("baseUrlInput").value.trim()
     try {
       await copyText(u)
-      toast(`已复制 ${u}`)
+      toast(`Copied ${u}`)
     } catch {
       toast(u)
     }
@@ -2055,9 +2055,9 @@
       appState = r.state
       renderModels()
       syncSavedSelected()
-      toast(`已同步 ${r.count} 个模型`)
+      toast(`Synced ${r.count} models`)
     } catch (err) {
-      toast(`获取模型失败：${err.message}`)
+      toast(`Failed to fetch models: ${err.message}`)
     } finally {
       btn.disabled = false
     }
@@ -2069,7 +2069,7 @@
   $("batchTestBtn").addEventListener("click", async () => {
     if (batchRunning) return
     const selected = (appState?.models || []).filter((m) => m.selected)
-    if (selected.length === 0) return toast("请先选择至少一个模型")
+    if (selected.length === 0) return toast("Select at least one model first")
     batchRunning = true
     $("batchTestBtn").disabled = true
     let okCount = 0
@@ -2077,7 +2077,7 @@
     try {
       for (let i = 0; i < selected.length; i++) {
         const m = selected[i]
-        setBanner("info", `逐个检测中 (${i + 1}/${selected.length}) · ${shortModelLabel(m)}…`)
+        setBanner("info", `Testing (${i + 1}/${selected.length}) · ${shortModelLabel(m)}…`)
         try {
           const r = await api("/api/ui/detect-protocol", {
             method: "POST",
@@ -2097,11 +2097,11 @@
       }
       const avgTps =
         tpsList.length > 0
-          ? ` · 平均 ${(tpsList.reduce((a, b) => a + b, 0) / tpsList.length).toFixed(1)} tok/s`
+          ? ` · avg ${(tpsList.reduce((a, b) => a + b, 0) / tpsList.length).toFixed(1)} tok/s`
           : ""
       setBanner(
         okCount === selected.length ? "ok" : "err",
-        `检测完成：${okCount} / ${selected.length} 个模型通过${avgTps}`,
+        `Completed: ${okCount} / ${selected.length} models passed${avgTps}`,
       )
     } finally {
       batchRunning = false
@@ -2119,9 +2119,9 @@
       rateLimits = r.rateLimits
       render()
       markClean()
-      toast(`已同步本机登录（${r.modelsCount} 个模型）`)
+      toast(`Synced local login (${r.modelsCount} models)`)
     } catch (err) {
-      toast(`同步失败：${err.message}`)
+      toast(`Sync failed: ${err.message}`)
     } finally {
       btn.disabled = false
     }
@@ -2129,8 +2129,8 @@
 
   $("manualTokenBtn").addEventListener("click", async () => {
     const tok = await openInputModal({
-      title: "手动填写 Access Token",
-      desc: "留空确定将清除已保存的上游凭据",
+      title: "Enter Access Token",
+      desc: "Leave empty and confirm to clear saved upstream credentials",
       placeholder: "eyJhbGciOiJSUzI1NiIs...",
       secret: true,
     })
@@ -2142,9 +2142,9 @@
       })
       upstreamInfo = r.upstream
       renderUpstream()
-      toast(tok.trim() ? "Token 验证通过" : "已清除上游凭据")
+      toast(tok.trim() ? "Token verified" : "Upstream credentials cleared")
     } catch (err) {
-      toast(`验证失败：${err.message}`)
+      toast(`Verification failed: ${err.message}`)
     }
   })
 
@@ -2153,15 +2153,15 @@
       const r = await api("/api/ui/accounts", { method: "POST", body: JSON.stringify({}) })
       appState = r.state
       renderAccounts()
-      toast(`已生成新密钥 ${r.account.key.slice(0, 8)}…`)
+      toast(`Created new key ${r.account.key.slice(0, 8)}…`)
     } catch (err) {
-      toast(`添加失败：${err.message}`)
+      toast(`Failed to add key: ${err.message}`)
     }
   })
 
-  $("saveBtn").addEventListener("click", () => saveState().catch((e) => toast(`保存失败：${e.message}`)))
-  $("reloadBtn").addEventListener("click", () => loadState().then(() => toast("已刷新")))
-  $("resetBtn").addEventListener("click", () => loadState().then(() => toast("已还原")))
+  $("saveBtn").addEventListener("click", () => saveState().catch((e) => toast(`Save failed: ${e.message}`)))
+  $("reloadBtn").addEventListener("click", () => loadState().then(() => toast("Reloaded")))
+  $("resetBtn").addEventListener("click", () => loadState().then(() => toast("Reset")))
 
   $("copyConfigBtn").addEventListener("click", async () => {
     if (!appState) return
@@ -2181,16 +2181,16 @@
     )
     try {
       await copyText(snippet)
-      toast("已复制 JSON 配置")
+      toast("JSON config copied")
     } catch {
-      toast("复制失败")
+      toast("Copy failed")
     }
   })
 
   window.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
       e.preventDefault()
-      saveState().catch((err) => toast(`保存失败：${err.message}`))
+      saveState().catch((err) => toast(`Save failed: ${err.message}`))
     }
   })
 
