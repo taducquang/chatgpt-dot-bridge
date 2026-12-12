@@ -807,7 +807,7 @@ test("Local gateway HTTP server serves UI, /v1/models, /v1/responses, /v1/chat/c
     const html = await uiRes.text()
     assert.match(html, /Test Protocol/)
     assert.match(html, /Test Selected Models/)
-    assert.match(html, /Service Tier/)
+    assert.match(html, /Response Speed/)
     assert.match(html, /serviceTierSeg/)
     assert.ok(!html.includes("aeon_child 实时流测试台"))
     assert.ok(!html.includes("选择图片"))
