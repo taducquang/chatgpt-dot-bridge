@@ -6,7 +6,7 @@ Use ChatGPT Dot models directly inside [Magpie](https://github.com/yetone/magpie
 
 > Unofficial plugin, not affiliated with OpenAI — use at your own account risk. Requests consume your ChatGPT plan's Codex quota (shared 5-hour / 7-day windows with Codex).
 
-> **Fork notice:** Maintained fork of [DaBinBinah/chatgpt-dot-bridge](https://github.com/DaBinBinah/chatgpt-dot-bridge) with an additional pre-admission fallback fix for expired ASB threads (`HTTP 400: unknown thread`).
+> **Fork notice:** Maintained fork of [DaBinBinah/chatgpt-dot-bridge](https://github.com/DaBinBinah/chatgpt-dot-bridge) with an additional pre-admission fallback fix for expired ASB threads (`HTTP 400: unknown thread`) and full English README/UI.
 
 <p align="center"><img src="docs/preview.png" width="520" alt="ChatGPT Dot preview"></p>
 
@@ -27,6 +27,8 @@ magpie plugin login codex-aeon
 ## Features
 
 - Supports OpenAI (Responses & Chat Completions) and Anthropic (`/v1/messages`) APIs, tool calling, native `gpt-image-2` image generation/editing, and Fast / Ultra Fast service tiers.
+- `gpt-6.3-astra` supports passing `ultra` (highest reasoning depth with automatic delegation) and `persistent` (sustained long-horizon reasoning), separate from Ultra Fast speed tier. Refresh the model list after updating; actual availability depends on Dot upstream. Other models continue to clamp both levels to `max`.
+- Setting reasoning effort: use `reasoning.effort` for Responses, `reasoning_effort` for Chat Completions, and `output_config.effort` for Anthropic. `persistent` does not make the local gateway auto-resume or disable timeouts.
 - Built-in test console to inspect remaining 5-hour / 7-day quota, verify model connectivity, and benchmark output speed.
 - Automatic fallback to a fresh prewarmed thread when ChatGPT's ASB backend evicts an idle thread (`HTTP 400: unknown thread`).
 

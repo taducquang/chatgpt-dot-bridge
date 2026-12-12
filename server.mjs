@@ -11,6 +11,7 @@ import {
   MAX_MODEL_CONTEXT_WINDOW,
   PROVIDER_ID,
   isImageGenerationModel,
+  clampEffortForModel,
   normalizeEffort,
   normalizeServiceTier,
   resolveImageBackendModel,
@@ -504,7 +505,7 @@ export function createDotGateway({
           )
           const isImageModel = isImageGenerationModel(model)
           const probeModel = isImageModel ? resolveImageBackendModel(model) : model
-          const effort = normalizeEffort(body.effort, "low")
+          const effort = clampEffortForModel(probeModel, normalizeEffort(body.effort, "low"))
           const defaultTier = normalizeServiceTier(s.defaultServiceTier, null)
           const rawTier = body.serviceTier !== undefined ? body.serviceTier : body.service_tier
           const requestedServiceTier = normalizeServiceTier(rawTier, defaultTier)
@@ -607,7 +608,7 @@ export function createDotGateway({
           const s = store.get()
           const model = stripProviderPrefix(body.model || "gpt-6.2-astra")
           const streamModel = isImageGenerationModel(model) ? resolveImageBackendModel(model) : model
-          const effort = normalizeEffort(body.effort, s.defaultEffort || "max")
+          const effort = clampEffortForModel(model, normalizeEffort(body.effort, s.defaultEffort || "max"))
           const defaultTier = normalizeServiceTier(s.defaultServiceTier, null)
           const rawTier = body.serviceTier !== undefined ? body.serviceTier : body.service_tier
           const requestedServiceTier = normalizeServiceTier(rawTier, defaultTier)
@@ -806,10 +807,13 @@ export function createDotGateway({
       if (
         method === "POST" &&
         (pathname === "/v1/responses" ||
+          pathname === "/v1/v1/responses" ||
           pathname === "/responses" ||
           pathname === "/v1/chat/completions" ||
+          pathname === "/v1/v1/chat/completions" ||
           pathname === "/chat/completions" ||
           pathname === "/v1/messages" ||
+          pathname === "/v1/v1/messages" ||
           pathname === "/messages")
       ) {
         const raw = await readReqBody(req, 32 * 1024 * 1024)
